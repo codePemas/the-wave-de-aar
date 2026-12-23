@@ -1,0 +1,52 @@
+html,
+body {
+  background-color: #0A0A0C;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgba(217, 45, 58, 0.25);
+}
+
+.filter-btn {
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.filter-btn.active {
+  background-color: #ffffff;
+  color: #0A0A0C;
+  border-color: #ffffff;
+}
+
+/* Prevent iOS Safari auto-zoom on input focus */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Safe-area spacing for iPhone bottom bars and drawers */
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.drawer-height {
+  height: 100dvh;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D92D3A;
+}

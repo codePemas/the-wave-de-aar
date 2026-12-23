@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The WAVE De Aar — Entertainment, Food &amp; Events Hub</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            surface: '#111114',
+            crimson: '#D92D3A',
+            electric: '#1E90FF',
+            amber: '#F59E0B',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <span class="w-2.5 h-2.5 bg-crimson inline-block transition-transform group-hover:rotate-45"></span>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.18em] text-white uppercase">
+          The Wave
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.16em] text-zinc-400">
+        <a href="#events" class="hover:text-white transition-colors">Events</a>
+        <a href="#kitchen" class="hover:text-white transition-colors">Kitchen</a>
+        <a href="#hub" class="hover:text-white transition-colors">Hub</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-5 h-10 sm:h-11 bg-white text-obsidian hover:bg-crimson hover:text-white transition-colors text-xs font-semibold uppercase tracking-[0.14em]"
+        >
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>Order</span>
+          <span id="cart-count" class="bg-obsidian text-white px-1.5 py-0.5 text-[10px] leading-none">0</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+          class="md:hidden w-10 h-10 border border-white/20 flex items-center justify-center text-white hover:border-crimson transition-colors"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav"
+    class="hidden md:hidden fixed inset-x-0 top-16 z-30 bg-obsidian/95 backdrop-blur-md border-b border-white/10"
+  >
+    <nav class="flex flex-col divide-y divide-white/10 px-5 text-xs uppercase tracking-[0.18em] text-zinc-200">
+      <a href="#events" class="mobile-nav-link py-4 hover:text-crimson transition-colors">Events</a>
+      <a href="#kitchen" class="mobile-nav-link py-4 hover:text-amber transition-colors">Kitchen</a>
+      <a href="#hub" class="mobile-nav-link py-4 hover:text-electric transition-colors">Hub</a>
+      <a href="#contact" class="mobile-nav-link py-4 hover:text-white transition-colors">Contact</a>
+    </nav>
+  </div>
+
+  <main id="top" class="pt-16 sm:pt-20">
+
+    <!-- Hero Section -->
+    <section class="border-b border-white/10">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 px-5 sm:px-8 lg:px-12 py-12 sm:py-24 lg:py-32 flex flex-col justify-between lg:border-r border-white/10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-amber mb-5 flex items-center gap-3">
+              <span class="w-8 h-[1px] bg-amber inline-block"></span>
+              Street 3 · Nonzwakazi, De Aar
+            </p>
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-white uppercase">
+              Music.<br />
+              Food.<br />
+              <span class="text-crimson">Culture.</span>
+            </h1>
+            <p class="mt-6 sm:mt-8 text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
+              The Wave Business Centre is De Aar’s multi-purpose nightlife, live events, and community hub—home to late-night DJ sessions, Lebo’s Fish &amp; Chips, an on-site car wash, and secured parking.
+            </p>
+          </div>
+
+          <div class="mt-9 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4">
+            <a
+              href="#events"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-crimson text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-obsidian transition-colors"
+            >
+              <span>Upcoming Lineup</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#kitchen"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 border border-white/20 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:border-amber hover:text-amber transition-colors"
+            >
+              <span>Pre-Order Food</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative min-h-[300px] sm:min-h-[380px] lg:min-h-full bg-surface overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1200&q=85"
+            alt="Evening crowd and live DJ lighting at The Wave De Aar"
+            class="w-full h-full object-cover opacity-80"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-8 flex items-end justify-between gap-4 border-t border-white/10 bg-obsidian/75 backdrop-blur-sm">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-zinc-400">Venue Owner</p>
+              <p class="font-display font-bold text-base sm:text-lg text-white mt-0.5">Tshepo Kotoane</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-electric">Open Weekly</p>
+              <p class="text-xs sm:text-sm text-zinc-200 mt-0.5">Fri – Sun · Late</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Metrics Strip -->
+    <section class="border-b border-white/10 bg-surface">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10">
+        <div class="p-5 sm:p-8">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-white">01</p>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-zinc-400 mt-2">Main Stage &amp; DJ Booth</p>
+        </div>
+        <div class="p-5 sm:p-8">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-amber">02</p>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-zinc-400 mt-2">Lebo’s Fish &amp; Chips</p>
+        </div>
+        <div class="p-5 sm:p-8">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-electric">03</p>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-zinc-400 mt-2">On-Site Car Wash</p>
+        </div>
+        <div class="p-5 sm:p-8">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-crimson">04</p>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-zinc-400 mt-2">Secured Parking</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Lineup -->
+    <section id="events" class="border-b border-white/10">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-white/10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-crimson mb-3">01 / Schedule</p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white uppercase tracking-tight">
+              Upcoming Events
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" id="event-filters">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 text-xs uppercase tracking-[0.14em] border border-white text-obsidian bg-white">All</button>
+            <button type="button" data-filter="night" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.14em] border border-white/15 text-zinc-400 hover:border-white hover:text-white transition-colors">Club Nights</button>
+            <button type="button" data-filter="live" class="filter-btn px-4 py-2 text-xs uppercase tracking-[0.14em] border border-white/15 text-zinc-400 hover:border-white hover:text-white transition-colors">Live Sets</button>
+          </div>
+        </div>
+
+        <div id="events-list" class="divide-y divide-white/10"></div>
+      </div>
+    </section>
+
+    <!-- Lebo's Fish & Chips Kitchen -->
+    <section id="kitchen" class="border-b border-white/10 bg-surface">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-28 lg:border-r border-white/10">
+          <div class="lg:sticky lg:top-28">
+            <p class="text-xs uppercase tracking-[0.2em] text-amber mb-3">02 / Takeaway Kitchen</p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white uppercase tracking-tight leading-[1.02]">
+              Lebo’s Fish &amp; Chips
+            </h2>
+            <p class="mt-5 sm:mt-6 text-zinc-400 leading-relaxed">
+              Freshly prepared on-site inside The Wave courtyard. Add your plates to the order drawer and send directly to the kitchen via WhatsApp for quick collection.
+            </p>
+            <div class="mt-8 sm:mt-10 aspect-[4/3] overflow-hidden border border-white/10">
+              <img
+                src="https://images.unsplash.com/photo-1579208575657-c595a05383b7?auto=format&fit=crop&w=1000&q=85"
+                alt="Golden fish and chips served fresh"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 px-5 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-28">
+          <div class="flex items-center justify-between pb-6 border-b border-white/10">
+            <span class="text-xs uppercase tracking-[0.18em] text-zinc-400">Menu Item</span>
+            <span class="text-xs uppercase tracking-[0.18em] text-zinc-400">ZAR · Add to Bag</span>
+          </div>
+          <div id="menu-list" class="divide-y divide-white/10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Hub / Facilities -->
+    <section id="hub" class="border-b border-white/10">
+      <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-28">
+        <div class="mb-10 sm:mb-14">
+          <p class="text-xs uppercase tracking-[0.2em] text-electric mb-3">03 / Business Centre</p>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white uppercase tracking-tight">
+            Built for De Aar Youth &amp; Community
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-white/10">
+          <div class="p-6 sm:p-10 border-r border-b border-white/10 flex flex-col justify-between gap-6 min-h-[220px] sm:min-h-[260px]">
+            <i data-lucide="car" class="w-6 h-6 text-electric"></i>
+            <div>
+              <h3 class="font-display font-bold text-xl text-white uppercase">Car Wash</h3>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                Full exterior and interior washes while you grab a meal at Lebo’s or relax with friends inside the courtyard.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-10 border-r border-b border-white/10 flex flex-col justify-between gap-6 min-h-[220px] sm:min-h-[260px]">
+            <i data-lucide="shield-check" class="w-6 h-6 text-amber"></i>
+            <div>
+              <h3 class="font-display font-bold text-xl text-white uppercase">Secured Parking</h3>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                Controlled-access, cost-effective parking on-site so guests can enjoy events late into the night with peace of mind.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-10 border-r border-b border-white/10 flex flex-col justify-between gap-6 min-h-[220px] sm:min-h-[260px]">
+            <i data-lucide="ticket" class="w-6 h-6 text-crimson"></i>
+            <div>
+              <h3 class="font-display font-bold text-xl text-white uppercase">Events &amp; Hosting</h3>
+              <p class="text-sm text-zinc-400 mt-3 leading-relaxed">
+                Book the venue for local DJ showcases, talent nights, community gatherings, and private celebrations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Inquiry -->
+    <section id="contact" class="border-b border-white/10 bg-surface">
+      <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-28 lg:border-r border-white/10 flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-crimson mb-3">04 / Inquiries</p>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white uppercase tracking-tight">
+              Book the Space
+            </h2>
+            <p class="mt-6 text-zinc-400 leading-relaxed">
+              Reach out directly for table reservations, event hosting, DJ submissions, or general inquiries at The Wave Business Centre.
+            </p>
+          </div>
+
+          <div class="mt-10 sm:mt-12 space-y-5 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-crimson mt-1 shrink-0"></i>
+              <div>
+                <p class="text-white font-medium">Street 3, Nonzwakazi</p>
+                <p class="text-zinc-400">De Aar, Northern Cape, South Africa</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="user" class="w-4 h-4 text-amber mt-1 shrink-0"></i>
+              <div>
+                <p class="text-white font-medium">Tshepo Kotoane</p>
+                <p class="text-zinc-400">Owner &amp; Venue Management</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-28">
+          <form id="inquiry-form" class="space-y-8 max-w-xl">
+            <div>
+              <label class="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">Your Name</label>
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder="Enter your full name"
+                class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-crimson transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label class="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">Phone / WhatsApp</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  placeholder="071 000 0000"
+                  class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-crimson transition-colors"
+                />
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">Inquiry Type</label>
+                <select
+                  name="topic"
+                  class="w-full bg-surface border-b border-white/20 py-3 text-white focus:outline-none focus:border-crimson transition-colors"
+                >
+                  <option value="Table Booking">Table Booking</option>
+                  <option value="Event Hosting">Event Hosting</option>
+                  <option value="DJ / Artist Slot">DJ / Artist Slot</option>
+                  <option value="Food Pre-Order">Food Pre-Order</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2">Message</label>
+              <textarea
+                name="message"
+                rows="3"
+                required
+                placeholder="Date, group size, or event details..."
+                class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-crimson transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-obsidian text-xs font-semibold uppercase tracking-[0.16em] hover:bg-crimson hover:text-white transition-colors"
+            >
+              <span>Send via WhatsApp</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian pt-12 pb-24 md:pb-12 px-5 sm:px-8 lg:px-12">
+    <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 text-center sm:text-left">
+      <p class="uppercase tracking-[0.14em]">© 2026 The Wave Business Centre · De Aar</p>
+      <p class="tracking-[0.06em]">
+        engineered &amp; designed by <span class="text-zinc-300 font-medium">Liyema Vanda</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Action Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-obsidian/95 backdrop-blur-md border-t border-white/15 px-4 py-3 safe-bottom flex items-center gap-3">
+    <button
+      id="mobile-open-cart-btn"
+      type="button"
+      class="flex-1 py-3.5 bg-white text-obsidian text-xs font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-2"
+    >
+      <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+      <span>Order Bag</span>
+      <span id="mobile-cart-count" class="bg-obsidian text-white px-1.5 py-0.5 text-[10px] leading-none">0</span>
+    </button>
+    <a
+      href="#contact"
+      class="px-5 py-3.5 bg-crimson text-white text-xs font-semibold uppercase tracking-[0.14em]"
+    >
+      Book
+    </a>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 w-full max-w-md drawer-height bg-surface border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between">
+      <h3 class="font-display font-bold text-lg uppercase tracking-wider text-white">Your Order</h3>
+      <button id="close-cart-btn" type="button" class="w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors" aria-label="Close order drawer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4"></div>
+
+    <div class="p-5 sm:p-6 border-t border-white/10 space-y-4 bg-obsidian safe-bottom">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-zinc-400 uppercase tracking-[0.14em]">Total</span>
+        <span id="cart-total" class="font-display font-bold text-xl text-white">R0</span>
+      </div>
+      <button
+        id="checkout-btn"
+        type="button"
+        class="w-full py-4 bg-crimson text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-obsidian transition-colors flex items-center justify-center gap-2"
+      >
+        <span>Send Order on WhatsApp</span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- RSVP Modal -->
+  <div id="rsvp-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 sm:p-5">
+    <div class="bg-surface border border-white/15 w-full max-w-md p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-crimson">Guest List</p>
+          <h3 id="rsvp-event-title" class="font-display font-bold text-xl text-white mt-1">Event Name</h3>
+        </div>
+        <button id="close-rsvp-btn" type="button" class="w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white" aria-label="Close RSVP modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="rsvp-form" class="space-y-5">
+        <input
+          type="text"
+          id="rsvp-name"
+          required
+          placeholder="Your full name"
+          class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-crimson"
+        />
+        <input
+          type="number"
+          id="rsvp-guests"
+          min="1"
+          max="15"
+          value="2"
+          required
+          placeholder="Number of guests"
+          class="w-full bg-transparent border-b border-white/20 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-crimson"
+        />
+        <button
+          type="submit"
+          class="w-full py-3.5 bg-white text-obsidian text-xs font-semibold uppercase tracking-[0.16em] hover:bg-crimson hover:text-white transition-colors"
+        >
+          Confirm on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
