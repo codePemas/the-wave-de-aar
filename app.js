@@ -8,7 +8,7 @@ const events = [
     title: "De Aar Nightwave Sessions",
     lineup: "Resident DJs & Local Guests · Amapiano / Deep House",
     category: "night",
-    entry: "Free before 21:00",
+    entry: "Free before 19:00",
   },
   {
     id: 2,
@@ -29,7 +29,7 @@ const events = [
   {
     id: 4,
     date: "THU · 31 DEC",
-    title: "New Year’s Eve Countdown",
+    title: "New Years Eve Countdown",
     lineup: "Extended DJ Lineup · Full Courtyard Takeover",
     category: "night",
     entry: "R80 Door",
