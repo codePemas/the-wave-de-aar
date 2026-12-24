@@ -16,13 +16,44 @@ body {
   border-color: #ffffff;
 }
 
-/* Prevent iOS Safari auto-zoom on input focus */
+/* Floating map overlay card matching reference layout */
+.map-overlay-card {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+}
+
 @media (max-width: 639px) {
+  .map-overlay-card {
+    position: static;
+    max-width: 100%;
+    margin: 0.75rem;
+  }
+
   input,
   select,
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* Horizontal video reel scrollbar */
+.reel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #27272A #0A0A0C;
+}
+
+.reel-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.reel-scroll::-webkit-scrollbar-thumb {
+  background: #27272A;
+}
+
+.reel-scroll::-webkit-scrollbar-thumb:hover {
+  background: #D92D3A;
 }
 
 /* Safe-area spacing for iPhone bottom bars and drawers */

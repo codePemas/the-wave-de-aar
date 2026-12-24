@@ -1,5 +1,6 @@
-// Replace with the venue's confirmed WhatsApp number (international format, no + or spaces)
+// Replace with Tshepo's confirmed WhatsApp number once verified (no + or spaces)
 const VENUE_WHATSAPP = "27783580179";
+const VENUE_COORDS = { lat: -30.671667, lng: 24.026389 };
 
 const events = [
   {
@@ -8,7 +9,7 @@ const events = [
     title: "De Aar Nightwave Sessions",
     lineup: "Resident DJs & Local Guests · Amapiano / Deep House",
     category: "night",
-    entry: "Free before 19:00",
+    entry: "Free before 21:00",
   },
   {
     id: 2,
@@ -22,14 +23,14 @@ const events = [
     id: 3,
     date: "SUN · 28 DEC",
     title: "Sunday Courtyard & Car Wash Chill",
-    lineup: "Soulful House · Lebo’s Specials · Secured Parking",
+    lineup: "Soulful House · Lebo's Specials · Secured Parking",
     category: "live",
     entry: "Free Entry",
   },
   {
     id: 4,
     date: "THU · 31 DEC",
-    title: "New Years Eve Countdown",
+    title: "New Year's Eve Countdown",
     lineup: "Extended DJ Lineup · Full Courtyard Takeover",
     category: "night",
     entry: "R80 Door",
@@ -180,7 +181,7 @@ function updateCartUI() {
   totalEl.textContent = `R${totalPrice}`;
 
   if (cart.length === 0) {
-    itemsEl.innerHTML = `<p class="text-sm text-zinc-500">Your order bag is empty. Add items from Lebo’s Fish & Chips to get started.</p>`;
+    itemsEl.innerHTML = `<p class="text-sm text-zinc-500">Your order bag is empty. Add items from Lebo's Fish &amp; Chips to get started.</p>`;
     return;
   }
 
@@ -286,6 +287,39 @@ document.getElementById("inquiry-form").addEventListener("submit", (e) => {
   const data = new FormData(e.target);
   const text = `Hi The Wave De Aar,%0AName: ${data.get("name")}%0APhone: ${data.get("phone")}%0ATopic: ${data.get("topic")}%0AMessage: ${data.get("message")}`;
   window.open(`https://wa.me/${VENUE_WHATSAPP}?text=${text}`, "_blank");
+});
+
+// Video Reel Carousel Controls
+const videoReel = document.getElementById("video-reel");
+const reelPrev = document.getElementById("reel-prev");
+const reelNext = document.getElementById("reel-next");
+
+if (videoReel && reelPrev && reelNext) {
+  const scrollStep = () => {
+    const firstCard = videoReel.querySelector(".reel-card");
+    return firstCard ? firstCard.getBoundingClientRect().width + 20 : 340;
+  };
+
+  reelPrev.addEventListener("click", () => {
+    videoReel.scrollBy({ left: -scrollStep(), behavior: "smooth" });
+  });
+
+  reelNext.addEventListener("click", () => {
+    videoReel.scrollBy({ left: scrollStep(), behavior: "smooth" });
+  });
+}
+
+// Per-card mute / unmute toggle
+document.querySelectorAll(".reel-mute-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const video = btn.closest("div")?.querySelector("video");
+    if (!video) return;
+    video.muted = !video.muted;
+    btn.innerHTML = video.muted
+      ? '<i data-lucide="volume-x" class="w-4 h-4"></i>'
+      : '<i data-lucide="volume-2" class="w-4 h-4"></i>';
+    lucide.createIcons();
+  });
 });
 
 // Initialize
